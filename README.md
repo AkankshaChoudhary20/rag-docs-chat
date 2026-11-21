@@ -141,7 +141,7 @@ Interactive API docs (Swagger UI) are available at **http://localhost:8000/docs*
 Check health:
 
 ```bash
-curl http://localhost:8000/health
+curl -fsS http://localhost:8000/health
 ```
 
 Upload a document:
@@ -181,6 +181,11 @@ Example response shape:
   ]
 }
 ```
+
+The `/health` response body reports database connectivity and whether an
+Anthropic key is configured. Inspect `status` for `ok` or `degraded` even
+when the request returns HTTP 200. `anthropic_configured` checks for the
+presence of a key. A chat request exercises the actual API connection.
 
 ## Configuration
 
